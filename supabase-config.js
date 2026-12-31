@@ -6,20 +6,23 @@ window.PRIME_SUPABASE_SETTINGS = {
 
 window.createPrimeSupabaseClient = function (scope = 'default') {
   const settings = window.PRIME_SUPABASE_SETTINGS || {};
-  if (!window.supabase || !settings.url || !settings.publishableKey ||
-      settings.url.includes("YOUR_PROJECT_REF") || settings.publishableKey.includes("YOUR_")) {
+  const url = String(settings.url || "").trim().replace(/\/+$/, "");
+  const publishableKey = String(settings.publishableKey || "").trim();
+  if (!window.supabase || !url || !publishableKey ||
+      url.includes("YOUR_PROJECT_REF") || publishableKey.includes("YOUR_") ||
+      !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(url)) {
     return null;
   }
   if (scope === 'member') {
     if (!window.__primeSupabaseMemberClient) {
-      window.__primeSupabaseMemberClient = window.supabase.createClient(settings.url, settings.publishableKey, {
+      window.__primeSupabaseMemberClient = window.supabase.createClient(url, publishableKey, {
         auth: { storageKey: 'prime-taekwondo-member-auth', storage: window.localStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       });
     }
     return window.__primeSupabaseMemberClient;
   }
   if (!window.__primeSupabaseClient) {
-    window.__primeSupabaseClient = window.supabase.createClient(settings.url, settings.publishableKey, {
+    window.__primeSupabaseClient = window.supabase.createClient(url, publishableKey, {
       auth: { storage: window.localStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
   }

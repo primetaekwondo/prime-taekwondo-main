@@ -551,8 +551,10 @@
 
     .portal-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      max-width: 780px;
+      margin: 0 auto
     }
 
     .portal-card {
@@ -561,14 +563,15 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      min-height: 240px;
-      padding: 26px 20px;
+      min-height: 268px;
+      padding: 36px 32px;
       text-decoration: none;
       color: var(--ink);
       background: #fff;
       border: 1px solid var(--silver);
-      border-radius: 16px;
-      box-shadow: 0 10px 26px #0416450d;
+      border-top: 4px solid var(--blue);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px #0416450f;
       transition: transform .2s, border-color .2s, box-shadow .2s
     }
 
@@ -576,42 +579,47 @@
     .portal-card:focus-visible {
       transform: translateY(-6px);
       border-color: var(--blue2);
-      box-shadow: 0 19px 36px #0057d922;
+      border-top-color: var(--blue);
+      box-shadow: 0 20px 38px #0057d924;
       outline: none
     }
 
     .portal-icon {
-      width: 64px;
-      height: 64px;
+      width: 72px;
+      height: 72px;
       display: grid;
       place-items: center;
-      font-size: 32px;
+      font-size: 36px;
       background: linear-gradient(135deg, #e6f1ff, #cfe3ff);
       border: 2px solid #9ecbff;
       border-radius: 50%;
-      margin-bottom: 13px
+      margin-bottom: 16px
     }
 
     .portal-card h3 {
-      font-size: 19px;
-      margin: 4px 0 8px;
+      font-size: 22px;
+      margin: 4px 0 10px;
       color: var(--night)
     }
 
     .portal-card p {
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.55;
+      font-size: 14px;
+      line-height: 1.6;
       margin: 0 auto;
-      max-width: 240px
+      max-width: 280px
     }
 
     .portal-open {
       margin-top: auto;
-      padding-top: 17px;
+      padding-top: 22px;
       color: var(--blue);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900
+    }
+
+    .portal-admin {
+      border-top-color: var(--gold)
     }
 
     .portal-admin .portal-icon {
@@ -621,7 +629,8 @@
 
     .portal-admin:hover,
     .portal-admin:focus-visible {
-      border-color: #e0ad00
+      border-color: #e0ad00;
+      border-top-color: var(--gold)
     }
 
     .portal-admin .portal-open {
@@ -1284,9 +1293,13 @@
         gap: 20px
       }
 
-      .features,
-      .portal-grid {
+      .features {
         grid-template-columns: repeat(2, 1fr)
+      }
+
+      .portal-grid {
+        max-width: 720px;
+        gap: 20px
       }
 
       .gallery-grid {
@@ -1378,7 +1391,6 @@
 
       .features,
       .program-grid,
-      .portal-grid,
       .gallery-grid,
       .learn-grid,
       .learn-bottom {
@@ -1393,8 +1405,15 @@
         min-height: unset
       }
 
+      .portal-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 18px
+      }
+
       .portal-card {
-        min-height: 215px
+        min-height: 230px;
+        padding: 28px 22px
       }
 
       .coach-card,
@@ -1692,16 +1711,6 @@
           <a class="portal-card" href="student-parent-portal.html?role=student"><span class="portal-icon">🥋</span>
             <h3>Student</h3>
             <p>Sign in after Admin approval, or request access to your attendance and training progress.</p><span
-              class="portal-open">Sign in / Request access →</span>
-          </a>
-          <div class="portal-card"><span class="portal-icon">👨‍🏫</span>
-            <h3>Teacher</h3>
-            <p>Manage students, attendance and daily training reports.</p><span class="portal-open">Teacher portal
-              coming soon</span>
-          </div>
-          <a class="portal-card" href="student-parent-portal.html?role=parent"><span class="portal-icon">👨‍👩‍👧</span>
-            <h3>Parent</h3>
-            <p>Request a Parent/Guardian login and follow your linked child after Admin approval.</p><span
               class="portal-open">Sign in / Request access →</span>
           </a>
           <a class="portal-card portal-admin" href="admin-login.html"><span class="portal-icon">👑</span>
